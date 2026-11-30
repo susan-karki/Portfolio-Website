@@ -1,0 +1,59 @@
+
+<header class="navbar">
+  <div class="navbar-container">
+
+    <a href="#home" class="navbar-logo" (click)="closeMenu()">
+      Susan<span>.</span>
+    </a>
+
+    <nav class="nav-links" [class.open]="isMenuOpen">
+
+      @for (link of navLinks; track link.id) {
+        <a
+          [href]="'#' + link.id"
+          class="nav-link"
+          (click)="closeMenu()">
+          {{ link.label }}
+        </a>
+      }
+
+      <a
+        href="#contact"
+        class="nav-contact"
+        (click)="closeMenu()">
+        Let's Talk <span>↗</span>
+      </a>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="toggleTheme()"
+        [attr.aria-label]="isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'"
+        [attr.title]="isDarkTheme ? 'Light theme' : 'Dark theme'">
+
+        @if (isDarkTheme) {
+          <span>☀</span>
+        } @else {
+          <span>☾</span>
+        }
+
+      </button>
+
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [class.active]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </button>
+
+  </div>
+</header>

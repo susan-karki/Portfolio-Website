@@ -1,0 +1,52 @@
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo">
+          Susan<span>.</span>
+        </a>
+
+        <p class="footer-description">
+          Personal Portfolio
+        </p>
+      </div>
+
+      <div class="footer-navigation">
+        <h3>Quick Links</h3>
+
+        <nav class="footer-links">
+          @for (link of footerLinks; track link.id) {
+            <a [href]="'#' + link.id" class="footer-link">
+              {{ link.label }}
+            </a>
+          }
+        </nav>
+      </div>
+
+      <div class="footer-connect">
+        <h3>Let's Connect</h3>
+
+        <a href="#contact" class="footer-contact">
+          Get in Touch <span>↗</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © {{ currentYear }} Susan. All rights reserved.
+      </p>
+
+      <a href="#home" class="back-to-top">
+        Back to Top <span>↑</span>
+      </a>
+
+    </div>
+
+  </div>
+</footer>
