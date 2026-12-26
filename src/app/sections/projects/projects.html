@@ -1,261 +1,43 @@
-
-<section class="projects" id="projects">
-  <div class="projects-background">
-    <div class="projects-glow"></div>
-    <div class="projects-grid"></div>
-    <div class="projects-decoration decoration-left"></div>
-    <div class="projects-decoration decoration-right"></div>
-  </div>
-
-  <div class="projects-container">
-
-    <header class="projects-header reveal">
-      <div class="section-topline">
-        <div class="section-label">
-          <span class="label-dash"></span>
-          <span>SELECTED PROJECTS</span>
-        </div>
-        <span class="section-count">04 — 07</span>
-      </div>
-
-      <div class="header-content">
-        <div>
-          <span class="header-kicker">IDEAS TURNED INTO WORK</span>
-          <h2>Things I've<br><em>been building.</em></h2>
-        </div>
-
-        <p>
-          A selection of projects that reflect my development
-          journey, the technologies I work with and the problems
-          I'm interested in solving.
-        </p>
-      </div>
-
-      <div class="header-bottom">
-        <span>DESIGN / DEVELOPMENT / PROBLEM SOLVING</span>
-        <span>03 PROJECTS</span>
-      </div>
+<section class="storm" id="projects">
+  <div class="petals"></div>
+  <div class="wrap">
+    <header class="intro rv">
+      <h2>Things I've <em>been building.</em></h2>
+      <p>A selection of projects that reflect my development journey, the technologies I work with and the problems I'm interested in solving.</p>
     </header>
 
-    <section class="featured-project reveal">
-
-      <div class="featured-topline">
-        <div class="featured-label">
-          <span class="featured-dot"></span>
-          FEATURED PROJECT
+    <div class="split">
+      <div class="box rv">
+        <h3>{{ projects[0].name }}</h3>
+        <p><em>{{ projects[0].status }}</em></p>
+        <p>{{ projects[0].description }}</p>
+        @for (h of projects[0].highlights; track h) { <p><strong>{{ h }}</strong></p> }
+        <div class="tags">
+          @for (t of projects[0].technologies; track t) { <span>{{ t }}</span> }
         </div>
-        <span class="project-number">PROJECT / 01</span>
+        <a href="#contact" class="btn">Discuss this project</a>
       </div>
-
-      <div class="featured-main">
-
-        <div class="featured-information">
-          <div class="project-meta">
-            <span>01</span>
-            <span class="meta-line"></span>
-            <span>{{ projects[0].category }}</span>
-          </div>
-
-          <h3>Support<br>Management<br><em>System.</em></h3>
-
-          <p class="featured-description">
-            {{ projects[0].description }}
-          </p>
-
-          <div class="featured-status">
-            <span class="status-indicator"></span>
-            {{ projects[0].status }}
-          </div>
-
-          <div class="project-technologies">
-            @for (technology of projects[0].technologies; track technology) {
-              <span>{{ technology }}</span>
-            }
-          </div>
-
-          <a href="#contact" class="project-link">
-            Discuss this project
-            <span>↗</span>
-          </a>
-        </div>
-
-        <div class="project-showcase">
-
-          <div class="showcase-heading">
-            <div>
-              <span class="showcase-overline">A CLOSER LOOK</span>
-              <strong>Inside the application</strong>
-            </div>
-            <span class="showcase-index">01 / 03</span>
-          </div>
-
-          <div class="showcase-stage">
-
-            <div class="showcase-orbit orbit-one"></div>
-            <div class="showcase-orbit orbit-two"></div>
-
-            <div class="floating-label floating-label-top">
-              <span class="floating-dot"></span>
-              REAL APPLICATION
-            </div>
-
-            <div class="dashboard-frame">
-              <div class="dashboard-frame-top">
-                <div class="frame-controls">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <span>SUPPORT MANAGEMENT SYSTEM</span>
-                <span class="frame-indicator">LIVE PREVIEW</span>
-              </div>
-
-              <div class="dashboard-screen">
-                <img
-                  src="/images/SupportDashboard.jpg.png"
-                  alt="Actual dashboard of the Support Management System"
-                  class="dashboard-image"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-            <div class="floating-label floating-label-bottom">
-              <span class="floating-label-number">01</span>
-              <span>ANGULAR + ASP.NET CORE</span>
-            </div>
-
-            <div class="showcase-shadow"></div>
-          </div>
-
-          <div class="showcase-caption">
-            <span>ACTUAL PROJECT SCREENSHOT</span>
-            <span>DESIGNED & DEVELOPED BY ME</span>
-          </div>
-
-        </div>
+      <div class="rv" style="--i: 1">
+        <img class="shot" src="/images/SupportDashboard.jpg.png" alt="Dashboard of the Support Management System" />
       </div>
+    </div>
 
-      <div class="featured-bottom">
-        <div class="project-highlights">
-          @for (highlight of projects[0].highlights; track highlight; let i = $index) {
-            <div class="highlight-item">
-              <span>0{{ i + 1 }}</span>
-              {{ highlight }}
-            </div>
-          }
-        </div>
+    <h3 class="rv">Other things <em>in progress.</em></h3>
+    <div class="grid">
+      @for (project of projects.slice(1); track project.number) {
+        <article class="box rv" [style.--i]="$index">
+          <h4>{{ project.name }}</h4>
+          <p><em>{{ project.status }}</em></p>
+          <p>{{ project.description }}</p>
+          @for (h of project.highlights; track h) { <p><strong>{{ h }}</strong></p> }
+          <div class="tags">
+            @for (t of project.technologies; track t) { <span>{{ t }}</span> }
+          </div>
+          <a href="#contact" class="btn">Learn more</a>
+        </article>
+      }
+    </div>
 
-        <span class="featured-footer-note">
-          {{ projects[0].focus }}
-        </span>
-      </div>
-
-    </section>
-
-    <section class="other-projects">
-
-      <div class="other-projects-heading reveal">
-        <div>
-          <span class="content-kicker">MORE FROM MY WORKSPACE</span>
-          <h3>Other things<br><em>in progress.</em></h3>
-        </div>
-
-        <p>
-          Every project is an opportunity to explore,
-          experiment and improve.
-        </p>
-      </div>
-
-      <div class="project-cards">
-        @for (project of projects.slice(1); track project.number; let i = $index) {
-          <article class="project-card reveal" [style.--card-order]="i">
-
-            <div class="card-top">
-              <span class="card-number">{{ project.number }}</span>
-              <span class="card-status">
-                <span></span>
-                {{ project.status }}
-              </span>
-            </div>
-
-            <div class="card-visual"
-              [class.portfolio-visual]="i === 0"
-              [class.ai-visual]="i === 1">
-
-              @if (i === 0) {
-                <div class="portfolio-window">
-                  <div class="window-toolbar">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <small>PERSONAL PORTFOLIO</small>
-                  </div>
-
-                  <div class="portfolio-window-content">
-                    <span>HELLO, I'M SUSAN</span>
-                    <strong>Developer<span>.</span></strong>
-                    <div class="window-decoration"></div>
-                    <div class="window-lines">
-                      <span></span>
-                      <span></span>
-                    </div>
-                  </div>
-                </div>
-              } @else {
-                <div class="ai-orbit orbit-one"></div>
-                <div class="ai-orbit orbit-two"></div>
-
-                <div class="ai-core">
-                  <span>AI</span>
-                </div>
-
-                <span class="ai-decoration decoration-one">✳</span>
-                <span class="ai-decoration decoration-two">+</span>
-                <span class="ai-decoration decoration-three">✧</span>
-
-                <div class="ai-caption">SMARTER WORKFLOWS</div>
-              }
-            </div>
-
-            <div class="card-content">
-              <span class="card-category">{{ project.category }}</span>
-              <h4>{{ project.name }}</h4>
-              <p>{{ project.description }}</p>
-
-              <div class="card-highlights">
-                @for (highlight of project.highlights; track highlight) {
-                  <span><i></i>{{ highlight }}</span>
-                }
-              </div>
-
-              <div class="card-technologies">
-                @for (technology of project.technologies; track technology) {
-                  <span>{{ technology }}</span>
-                }
-              </div>
-
-              <a href="#contact" class="card-link">
-                Learn more <span>↗</span>
-              </a>
-            </div>
-
-          </article>
-        }
-      </div>
-    </section>
-
-    <footer class="projects-footer reveal">
-      <div>
-        <span class="footer-kicker">THE NEXT ONE STARTS WITH AN IDEA</span>
-        <h3>More ideas.<br><em>More things to build.</em></h3>
-      </div>
-
-      <a href="#contact" class="footer-project-link">
-        Have a project in mind?
-        <span>↗</span>
-      </a>
-    </footer>
-
+    <h3 class="intro rv">More ideas. <em>More things to build.</em></h3>
   </div>
 </section>

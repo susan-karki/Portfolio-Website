@@ -1,47 +1,70 @@
-<section class="hero" id="home">
-  <div class="hero-background">
-    <div class="background-grid"></div>
+<section class="hero" id="home" (pointermove)="tilt($event)" (pointerleave)="reset($event)">
+  <div class="sparks">
+    @for (s of sparks; track s) {
+    <i [style.left.%]="48 + ((s * 43) % 50)" [style.animationDelay.s]="-s * 0.7"
+      [style.animationDuration.s]="6 + (s % 5)"></i>
+    }
   </div>
 
-  <div class="hero-container">
-    <div class="hero-content">
-      <h1>
-        Hi, I'm
-        <span class="hero-name">Susan Karki</span>
-      </h1>
-
+  <div class="wrap">
+    <div class="copy">
+      <h1>Hi, I'm <span>Susan Karki</span></h1>
       <h2>BCA student and <span>full stack developer</span></h2>
-
-      <p class="hero-description">
+      <p class="about">
         I build web apps with <strong>Angular</strong> and <strong>.NET C#</strong>.
         I like taking a small idea and turning it into something people can
         actually use.
       </p>
 
-      <div class="hero-actions">
-        <a href="#projects" class="primary-btn">See my work</a>
-        <a href="#contact" class="secondary-btn">Contact me</a>
+      <div class="actions">
+        <a href="#projects" class="primary">See my work</a>
+        <a href="#contact" class="secondary">Contact me</a>
       </div>
 
-      <div class="hero-technologies">
-        @for (technology of technologies; track technology) {
-          <span class="tech-item">{{ technology }}</span>
+      <ul class="tools">
+        @for (tech of technologies; track tech.name) {
+        <li [style.animationDelay.ms]="700 + $index * 100">
+          <img [src]="tech.icon" alt="" />{{ tech.name }}
+        </li>
         }
-      </div>
+      </ul>
     </div>
 
-    <div class="hero-visual">
-      <div class="character-wrap theme-light">
-        <img src="/images/anime-character.png" alt="" class="character-shadow" />
-        <img src="/images/anime-character.png" alt="Anime character illustration" class="character-image" />
-      </div>
+    <div class="stage">
+      <div class="speed"></div>
+      <div class="aura"></div>
+      <div class="circle"></div>
+      <div class="circle small"></div>
+      <div class="wave"></div>
+      <div class="wave late"></div>
+      <div class="orbit"><b></b><b></b></div>
+      <div class="flash"></div>
+      <svg class="bolt" viewBox="0 0 120 300" aria-hidden="true">
+        <path pathLength="1"
+          d="M70 0 L62 26 L74 42 L54 76 L64 92 L44 128 L56 146 L38 184 L48 198 L26 238 L32 256 L14 300" />
+        <path class="branch" pathLength="1"
+          d="M54 76 L32 94 L36 112 L16 130 L18 146 L4 158 M44 128 L68 152 L64 170 L86 190 L84 206 L102 224 M38 184 L20 198 L22 214 L8 228 M74 42 L94 56 L90 70 L108 84" />
+      </svg>
 
-      <div class="character-wrap theme-dark">
-        <img src="/images/anime-character-dark.png" alt="" class="character-shadow" />
-        <img src="/images/anime-character-dark.png" alt="Anime character illustration" class="character-image" />
+      <div class="flash right"></div>
+      <svg class="bolt right" viewBox="0 0 120 300" aria-hidden="true">
+        <path pathLength="1"
+          d="M48 0 L60 30 L46 48 L68 82 L58 98 L80 132 L68 150 L88 186 L78 200 L98 236 L90 256 L108 300" />
+        <path class="branch" pathLength="1"
+          d="M68 82 L90 98 L86 116 L106 134 L104 150 L116 164 M80 132 L56 154 L60 172 L36 192 L40 208 L20 226 M88 186 L104 202 L102 216 L114 232 M46 48 L26 62 L30 76 L12 90" />
+      </svg>
+      <div class="art">
+        <div class="light">
+          <img class="ghost" [src]="lightImage" (error)="fixPath($event)" alt="" />
+          <img class="hero-img" [src]="lightImage" (error)="fixPath($event)" alt="Anime girl with ice sword" />
+        </div>
+        <div class="dark">
+          <img class="ghost" [src]="darkImage" (error)="fixPath($event)" alt="" />
+          <img class="hero-img" [src]="darkImage" (error)="fixPath($event)" alt="Anime boy with violet flame" />
+        </div>
       </div>
-
-      <div class="image-overlay"></div>
+      <div class="slash"></div>
+      <div class="slash second"></div>
     </div>
   </div>
 </section>

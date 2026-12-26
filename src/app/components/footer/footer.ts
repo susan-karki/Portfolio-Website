@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 
 @Component({
@@ -9,14 +8,6 @@ import { Component } from '@angular/core';
 })
 export class FooterComponent {
   currentYear = new Date().getFullYear();
-
-  footerLinks = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Experience', id: 'experience' },
-    { label: 'Education', id: 'education' },
-    { label: 'Contact', id: 'contact' }
-  ];
+  stars = Array.from({ length: 28 }, (_, i) => i);
+  petals = Array.from({ length: 6 }, (_, i) => i);
 }

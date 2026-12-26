@@ -1,52 +1,21 @@
-
 <footer class="footer">
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+
+    @for (s of stars; track s) {
+      <i class="star" [class.big]="s % 6 === 0"
+         [style.left.%]="(s * 37 + 3) % 100" [style.top.%]="(s * 53 + 11) % 90"
+         [style.animationDelay.s]="-s * 0.43"></i>
+    }
+
+    @for (p of petals; track p) {
+      <i class="petal" [style.left.%]="8 + p * 16"
+         [style.animationDelay.s]="-p * 1.7" [style.animationDuration.s]="8 + (p % 3) * 2"></i>
+    }
+  </div>
+
   <div class="footer-container">
-
-    <div class="footer-top">
-
-      <div class="footer-brand">
-        <a href="#home" class="footer-logo">
-          Susan<span>.</span>
-        </a>
-
-        <p class="footer-description">
-          Personal Portfolio
-        </p>
-      </div>
-
-      <div class="footer-navigation">
-        <h3>Quick Links</h3>
-
-        <nav class="footer-links">
-          @for (link of footerLinks; track link.id) {
-            <a [href]="'#' + link.id" class="footer-link">
-              {{ link.label }}
-            </a>
-          }
-        </nav>
-      </div>
-
-      <div class="footer-connect">
-        <h3>Let's Connect</h3>
-
-        <a href="#contact" class="footer-contact">
-          Get in Touch <span>↗</span>
-        </a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-
-      <p>
-        © {{ currentYear }} Susan. All rights reserved.
-      </p>
-
-      <a href="#home" class="back-to-top">
-        Back to Top <span>↑</span>
-      </a>
-
-    </div>
-
+    <p>© {{ currentYear }} Susan. All rights reserved.</p>
+    <a href="#home" class="back-to-top">Top</a>
   </div>
 </footer>

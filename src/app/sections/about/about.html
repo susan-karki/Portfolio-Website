@@ -1,223 +1,63 @@
-
-<section class="about" id="about">
-  <div class="about-background">
-    <div class="background-glow background-glow-one"></div>
-    <div class="background-glow background-glow-two"></div>
-    <div class="background-grid"></div>
-  </div>
-
-  <div class="about-container">
-
-    <header class="about-hero reveal">
-      <div class="hero-topline">
-        <span class="hero-dot"></span>
-        <span>A little about me</span>
-      </div>
-
-      <div class="hero-heading">
-        <h2>
-          I build things<br>
-          for the <em>web.</em>
-        </h2>
-
-        <div class="hero-description">
-          <p>
-            I enjoy turning ideas into useful digital experiences,
-            solving practical problems and learning how good
-            software comes together.
-          </p>
-        </div>
-      </div>
-
-      <div class="hero-bottom">
-        <span>Curious mind. Practical approach.</span>
-        <span>Based in Nepal</span>
-      </div>
+<section class="storm" id="about">
+  <div class="petals"></div>
+  <div class="wrap">
+    <header class="intro rv">
+      <p>A little about me</p>
+      <h2>I build things for the <em>web.</em></h2>
+      <p>I enjoy turning ideas into useful digital experiences, solving practical problems and learning how good software comes together.</p>
+      <p><strong>Curious mind. Practical approach. Based in Nepal</strong></p>
     </header>
 
-    <section class="introduction section-space">
-      <div class="section-heading reveal">
-        <span class="heading-index">01</span>
-        <h3>A bit about<br>who I am.</h3>
-      </div>
+    <h3 class="rv">A bit about <em>who I am.</em></h3>
+    <div class="box rv">
+      <h4>Hello, I'm Susan <em>Karki.</em></h4>
+      <p>An aspiring Full Stack Developer who enjoys creating thoughtful, useful and well-built software.</p>
+      <p>My main interests are frontend development with Angular and backend development using C# and ASP.NET Core. I enjoy working across the different layers of an application and seeing how each part connects.</p>
+      <p>At Danphe Health, I have gained hands-on experience working with an existing hospital management system, contributing to C# code and application interfaces. It has given me a better understanding of real-world development, maintaining existing features and solving problems within an established application.</p>
+      <p>I value clean structure, thoughtful design and software that serves a clear purpose. I am still learning, experimenting and improving with every project.</p>
+      <div class="tags"><span>Location: Nepal</span><span>Focus: Full Stack Development</span><span>Currently: Developing and learning</span></div>
+    </div>
 
-      <div class="introduction-content">
-        <div class="intro-main reveal">
-          <p class="intro-greeting">Hello, I'm</p>
+    <h3 class="rv">How I like <em>to work.</em></h3>
+    <div class="grid">
+      @for (item of principles; track item.title) {
+        <article class="box rv" [style.--i]="$index">
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.description }}</p>
+        </article>
+      }
+    </div>
 
-          <h3>
-            Susan
-            <span>Karki.</span>
-          </h3>
-
-          <p class="intro-statement">
-            An aspiring Full Stack Developer who enjoys
-            creating thoughtful, useful and well-built software.
-          </p>
-        </div>
-
-        <div class="intro-details reveal">
-          <p>
-            My main interests are frontend development with Angular
-            and backend development using C# and ASP.NET Core.
-            I enjoy working across the different layers of an
-            application and seeing how each part connects.
-          </p>
-
-          <p>
-            At Danphe Health, I have gained hands-on experience
-            working with an existing hospital management system,
-            contributing to C# code and application interfaces.
-            It has given me a better understanding of real-world
-            development, maintaining existing features and solving
-            problems within an established application.
-          </p>
-
-          <p>
-            I value clean structure, thoughtful design and software
-            that serves a clear purpose. I am still learning,
-            experimenting and improving with every project.
-          </p>
-
-          <div class="intro-facts">
-            <div class="fact">
-              <span>LOCATION</span>
-              <strong>Nepal</strong>
-            </div>
-
-            <div class="fact">
-              <span>FOCUS</span>
-              <strong>Full Stack Development</strong>
-            </div>
-
-            <div class="fact">
-              <span>CURRENTLY</span>
-              <strong>Developing and learning</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="philosophy section-space">
-      <div class="section-heading reveal">
-        <span class="heading-index">02</span>
-        <h3>How I like<br>to work.</h3>
-        <p>
-          Good development is not only about writing code.
-          It is also about understanding people, making
-          considered decisions and paying attention to details.
-        </p>
-      </div>
-
-      <div class="principle-list">
-        @for (item of principles; track item.title; let i = $index) {
-          <article class="principle reveal" [style.--reveal-order]="i">
-            <div class="principle-marker"></div>
-
-            <div class="principle-content">
-              <h4>{{ item.title }}</h4>
-              <p>{{ item.description }}</p>
-            </div>
-          </article>
+    <h3 class="rv">Where I'm <em>learning.</em></h3>
+    <div class="box rv">
+      <h4>Bachelor of Computer Applications</h4>
+      <p>K&amp;K College, currently studying</p>
+      <p class="level"><b>{{ currentSemester }}</b> Semester</p>
+      <div class="power" aria-hidden="true">
+        @for (n of semesters; track n) {
+          <i [class.on]="n < currentSemester"></i>
         }
       </div>
-    </section>
+    </div>
 
-    <section class="education section-space">
-      <div class="section-heading reveal">
-        <span class="heading-index">03</span>
-        <h3>Where I'm<br>learning.</h3>
-        <p>
-          My academic journey and the foundation
-          behind my interest in technology.
-        </p>
+    <h3 class="rv">What I enjoy <em>building.</em></h3>
+    <div class="grid">
+      @for (item of highlights; track item.title) {
+        <article class="box rv" [style.--i]="$index">
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.description }}</p>
+          <p><strong>{{ item.technologies }}</strong></p>
+        </article>
+      }
+    </div>
+
+    <h3 class="rv">Tools <em>I use.</em></h3>
+    <div class="box rv">
+      <div class="tags">
+        @for (technology of technologies; track technology) { <span>{{ technology }}</span> }
       </div>
+    </div>
 
-      <div class="education-content reveal">
-        <div class="education-card-top">
-          <span class="education-label">EDUCATION</span>
-          <span class="education-status">
-            <span></span>
-            Currently studying
-          </span>
-        </div>
-
-        <div class="education-main">
-          <div class="education-copy">
-            <h3>Bachelor of Computer Applications</h3>
-            <p>K&K College</p>
-          </div>
-
-          <div class="semester-display">
-            <span>{{ semesterDisplay }}</span>
-            <small>Semester</small>
-          </div>
-        </div>
-
-        <div class="education-bottom">
-          <span>BCA</span>
-          <span>Semester updates every six months</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="expertise section-space">
-      <div class="section-heading reveal">
-        <span class="heading-index">04</span>
-        <h3>What I enjoy<br><em>building.</em></h3>
-        <p>
-          I like working across the frontend, backend
-          and database to understand and build complete applications.
-        </p>
-      </div>
-
-      <div class="expertise-list">
-        @for (item of highlights; track item.title; let i = $index) {
-          <article class="expertise-item reveal" [style.--reveal-order]="i">
-            <div class="expertise-content">
-              <h4>{{ item.title }}</h4>
-              <p>{{ item.description }}</p>
-              <span class="expertise-tech">{{ item.technologies }}</span>
-            </div>
-          </article>
-        }
-      </div>
-    </section>
-
-    <section class="toolkit reveal">
-      <div class="toolkit-heading">
-        <div>
-          <span class="heading-index">05</span>
-          <h3>Tools I use<span>.</span></h3>
-        </div>
-
-        <p>
-          The technologies I work with and continue
-          to grow my skills in.
-        </p>
-      </div>
-
-      <div class="toolkit-list">
-        @for (technology of technologies; track technology; let i = $index) {
-          <span class="toolkit-item" [style.--reveal-order]="i">
-            {{ technology }}
-          </span>
-        }
-      </div>
-    </section>
-
-    <footer class="about-closing reveal">
-      <div class="closing-content">
-        <p>There is always more to learn.</p>
-        <h3>
-          Curious by nature.<br>
-          <em>Building with purpose.</em>
-        </h3>
-      </div>
-
-      <span class="closing-signature">Susan Karki</span>
-    </footer>
-
+    <p class="intro rv">There is always more to learn. <strong>Curious by nature. Building with purpose.</strong></p>
   </div>
 </section>
