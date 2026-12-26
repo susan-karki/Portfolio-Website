@@ -1,0 +1,231 @@
+
+<section class="education-section" id="education">
+
+  <div class="education-background">
+    <div class="education-glow education-glow-one"></div>
+    <div class="education-glow education-glow-two"></div>
+    <div class="education-grid"></div>
+  </div>
+
+  <div class="education-container">
+
+    <!-- Section Heading -->
+    <div class="section-heading education-reveal">
+
+      <div class="section-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>MY EDUCATION</span>
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <h2>
+        Learning today,
+        <span>building tomorrow.</span>
+      </h2>
+
+      <p>
+        My academic journey is helping me develop the technical knowledge
+        and problem-solving mindset behind my interest in software development.
+      </p>
+
+    </div>
+
+    <!-- Main Education Content -->
+    <div class="education-main education-reveal">
+
+      <!-- Academic Card -->
+      <article class="education-card">
+
+        <div class="education-card-top">
+          <span class="card-label">ACADEMIC BACKGROUND</span>
+
+          <span class="education-status">
+            <span class="status-dot"></span>
+            {{ education.status }}
+          </span>
+        </div>
+
+        <div class="education-institution">
+
+          <div class="institution-symbol">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M3 9L12 4L21 9L12 14L3 9Z"></path>
+              <path d="M6 11V16C9.5 19 14.5 19 18 16V11"></path>
+              <path d="M21 9V15"></path>
+            </svg>
+          </div>
+
+          <div class="institution-info">
+            <span class="institution-label">INSTITUTION</span>
+            <h3>{{ education.institution }}</h3>
+            <span class="institution-location">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M20 10C20 15 12 21 12 21S4 15 4 10A8 8 0 1 1 20 10Z"></path>
+                <circle cx="12" cy="10" r="2.5"></circle>
+              </svg>
+              {{ education.location }}
+            </span>
+          </div>
+
+        </div>
+
+        <div class="education-divider"></div>
+
+        <div class="degree-content">
+
+          <span class="degree-label">CURRENT DEGREE</span>
+
+          <h3>{{ education.degree }}</h3>
+
+          <p class="degree-description">
+            {{ education.description }}
+          </p>
+
+          <div class="degree-tags">
+            <span>{{ education.abbreviation }}</span>
+            <span>Undergraduate</span>
+            <span>Computer Applications</span>
+          </div>
+
+        </div>
+
+        <div class="education-card-footer">
+
+          <div class="academic-detail">
+            <span class="detail-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                <path d="M16 2V6M8 2V6M3 10H21"></path>
+              </svg>
+            </span>
+
+            <div>
+              <span class="detail-label">CURRENT LEVEL</span>
+              <strong>{{ education.semester }}</strong>
+            </div>
+          </div>
+
+          <div class="academic-detail">
+            <span class="detail-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.2L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z"></path>
+              </svg>
+            </span>
+
+            <div>
+              <span class="detail-label">ACADEMIC STATUS</span>
+              <strong>In Progress</strong>
+            </div>
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- Education Story -->
+      <div class="education-story">
+
+        <div class="story-heading">
+          <span class="story-index">01 / ACADEMIC JOURNEY</span>
+          <span class="story-decoration"></span>
+        </div>
+
+        <h3>
+          Turning curiosity
+          <span>into technical knowledge.</span>
+        </h3>
+
+        <p>
+          I am currently pursuing a Bachelor of Computer Applications
+          (BCA) at K&K College, where I am developing my understanding
+          of computer science and application development.
+        </p>
+
+        <p>
+          My academic journey has introduced me to programming,
+          databases, web technologies, and the fundamentals of
+          software development.
+        </p>
+
+        <p>
+          Alongside my studies, I apply what I learn through practical
+          development work and personal projects, connecting academic
+          concepts with real-world applications.
+        </p>
+
+        <div class="education-quote">
+          <span class="quote-mark">“</span>
+          <p>
+            The goal is not just to learn technology, but to understand
+            how to use it to solve real problems.
+          </p>
+          <span class="quote-caption">MY APPROACH TO LEARNING</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Areas of Learning -->
+    <div class="learning-section education-reveal">
+
+      <div class="learning-heading">
+
+        <div>
+          <span class="section-eyebrow learning-eyebrow">
+            AREAS OF LEARNING
+          </span>
+
+          <h3>What I'm building my knowledge in</h3>
+        </div>
+
+        <span class="learning-count">
+          {{ focusAreaCount }} AREAS
+        </span>
+
+      </div>
+
+      <div class="learning-grid">
+
+        @for (area of education.focusAreas; track area) {
+          <div class="learning-card">
+
+            <span class="learning-card-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12L10 17L20 7"></path>
+              </svg>
+            </span>
+
+            <span>{{ area }}</span>
+
+            <span class="learning-arrow">↗</span>
+
+          </div>
+        }
+
+      </div>
+
+    </div>
+
+    <!-- Bottom Note -->
+    <div class="education-bottom-note education-reveal">
+
+      <div class="note-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L14.4 9.6L21 12L14.4 14.4L12 21L9.6 14.4L3 12L9.6 9.6L12 3Z"></path>
+        </svg>
+      </div>
+
+      <p>
+        Learning doesn't stop in the classroom.
+        Every project, challenge, and experience adds something new
+        to my development journey.
+      </p>
+
+      <span class="note-caption">ALWAYS LEARNING · ALWAYS BUILDING</span>
+
+    </div>
+
+  </div>
+
+</section>

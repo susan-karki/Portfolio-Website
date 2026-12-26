@@ -1,0 +1,181 @@
+
+<section class="skills" id="skills">
+  <div class="skills-background">
+    <div class="skills-glow"></div>
+    <div class="skills-grid"></div>
+  </div>
+
+  <div class="skills-container">
+
+    <!-- Section heading -->
+    <header class="skills-header reveal">
+      <div class="section-topline">
+        <div class="section-label">
+          <span class="label-dash"></span>
+          <span>SKILLS & TECHNOLOGIES</span>
+        </div>
+
+        <span class="section-count">03 — 07</span>
+      </div>
+
+      <div class="header-content">
+        <div>
+          <span class="header-kicker">THE TOOLS BEHIND MY WORK</span>
+
+          <h2>
+            My technical<br>
+            <em>side.</em>
+          </h2>
+        </div>
+
+        <p>
+          A growing collection of technologies, tools and
+          development practices I use to turn ideas into
+          functional applications.
+        </p>
+      </div>
+
+      <div class="header-bottom">
+        <span>FRONTEND / BACKEND / DATABASE</span>
+        <span>CONTINUOUSLY LEARNING</span>
+      </div>
+    </header>
+
+    <!-- Featured stack -->
+    <section class="featured-stack reveal">
+      <div class="featured-top">
+        <span>MY PRIMARY STACK</span>
+        <span>01 / 02</span>
+      </div>
+
+      <div class="featured-content">
+        <div class="featured-copy">
+          <span class="featured-label">FULL STACK DEVELOPMENT</span>
+
+          <h3>
+            Angular<span class="featured-plus">+</span><br>
+            .NET
+          </h3>
+
+          <p>
+            My main development focus is building complete web
+            applications, connecting modern frontend experiences
+            with structured backend services and databases.
+          </p>
+        </div>
+
+        <div class="stack-visual">
+          <div class="stack-layer stack-layer-one">
+            <span>01</span>
+            <div>
+              <strong>Frontend</strong>
+              <small>Angular · TypeScript</small>
+            </div>
+          </div>
+
+          <div class="stack-connector"></div>
+
+          <div class="stack-layer stack-layer-two">
+            <span>02</span>
+            <div>
+              <strong>Backend</strong>
+              <small>C# · ASP.NET Core</small>
+            </div>
+          </div>
+
+          <div class="stack-connector"></div>
+
+          <div class="stack-layer stack-layer-three">
+            <span>03</span>
+            <div>
+              <strong>Database</strong>
+              <small>SQL Server · EF Core</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-bottom">
+        <span>MY CURRENT DEVELOPMENT DIRECTION</span>
+        <span>ANGULAR + ASP.NET CORE</span>
+      </div>
+    </section>
+
+    <!-- Skill categories -->
+    <section class="skill-categories">
+      <div class="categories-heading reveal">
+        <div>
+          <span class="content-kicker">TECHNICAL OVERVIEW</span>
+          <h3>What I work <em>with.</em></h3>
+        </div>
+
+        <p>
+          Different parts of development, connected
+          to build one complete solution.
+        </p>
+      </div>
+
+      <div class="skill-list">
+        @for (group of skillGroups; track group.number; let i = $index) {
+          <article
+            class="skill-group reveal"
+            [style.--reveal-order]="i">
+
+            <div class="skill-group-number">
+              <span>{{ group.number }}</span>
+            </div>
+
+            <div class="skill-group-main">
+              <div class="skill-group-heading">
+                <span class="skill-category">{{ group.category }}</span>
+                <span class="skill-featured">{{ group.featured }}</span>
+              </div>
+
+              <h4>{{ group.title }}</h4>
+              <p>{{ group.description }}</p>
+
+              <div class="technology-tags">
+                @for (technology of group.technologies; track technology) {
+                  <span>{{ technology }}</span>
+                }
+              </div>
+            </div>
+
+            <span class="skill-group-end">0{{ i + 1 }}</span>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Development workflow -->
+    <section class="workflow-section reveal">
+      <div class="workflow-heading">
+        <span class="content-kicker">BEYOND TECHNOLOGIES</span>
+        <h3>How I approach<br><em>development.</em></h3>
+      </div>
+
+      <div class="workflow-list">
+        @for (step of workflow; track step; let i = $index) {
+          <div class="workflow-step">
+            <span class="workflow-number">0{{ i + 1 }}</span>
+            <span class="workflow-title">{{ step }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <footer class="skills-footer reveal">
+      <div>
+        <span class="footer-kicker">ALWAYS EXPLORING</span>
+        <h3>
+          Skills grow<br>
+          <em>with every build.</em>
+        </h3>
+      </div>
+
+      <span class="footer-note">LEARN / PRACTICE / IMPROVE</span>
+    </footer>
+
+  </div>
+</section>

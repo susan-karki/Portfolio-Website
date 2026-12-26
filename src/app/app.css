@@ -9,6 +9,10 @@
   flex-shrink: 0;
 }
 
+:host > main {
+  flex: 1 0 auto;
+}
+
 :host > app-footer {
   margin-top: auto;
   flex-shrink: 0;

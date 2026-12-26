@@ -1,0 +1,272 @@
+
+<section class="experience-section" id="experience">
+  <div class="experience-background">
+    <div class="experience-glow experience-glow-one"></div>
+    <div class="experience-glow experience-glow-two"></div>
+    <div class="experience-grid"></div>
+  </div>
+
+  <div class="experience-container">
+
+    <div class="section-heading experience-reveal">
+      <div class="section-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>MY JOURNEY</span>
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <h2>
+        Experience that
+        <span>keeps growing.</span>
+      </h2>
+
+      <p>
+        Learning through real projects, solving problems, and growing
+        across both frontend and backend development.
+      </p>
+    </div>
+
+    <div class="experience-main experience-reveal">
+
+      <div class="experience-company-panel">
+
+        <div class="company-panel-top">
+          <span class="panel-label">CURRENT EXPERIENCE</span>
+
+          <span class="current-indicator">
+            <span class="current-dot"></span>
+            Currently Working
+          </span>
+        </div>
+
+        <div class="company-brand">
+          <div class="company-logo">
+            <img
+              src="/images/Danphe%20logo.png"
+              alt="Danphe Health logo"
+            />
+          </div>
+
+          <div class="company-details">
+            <span class="company-label">ORGANIZATION</span>
+            <h3>Danphe Health</h3>
+            <a
+              href="https://danphehealth.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="company-link"
+            >
+              Visit company website
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="company-divider"></div>
+
+        <div class="experience-role">
+          <span class="role-label">MY ROLE</span>
+          <h3>Full Stack Developer Intern</h3>
+          <p>
+            Working across frontend and backend development while
+            contributing to existing healthcare applications.
+          </p>
+        </div>
+
+        <div class="company-meta">
+          <div class="meta-item">
+            <span class="meta-icon">◷</span>
+            <div>
+              <span class="meta-label">EXPERIENCE</span>
+              <strong>1+ Year</strong>
+            </div>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-icon">⌖</span>
+            <div>
+              <span class="meta-label">LOCATION</span>
+              <strong>Nepal</strong>
+            </div>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-icon">↗</span>
+            <div>
+              <span class="meta-label">STATUS</span>
+              <strong>Ongoing</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-story">
+
+        <div class="story-heading">
+          <span class="story-index">01 / PROFESSIONAL JOURNEY</span>
+          <span class="story-decoration"></span>
+        </div>
+
+        <h3>
+          From internship
+          <span>to hands-on development.</span>
+        </h3>
+
+        <p>
+          My professional journey began with an internship at
+          <strong>Danphe Health</strong>, where I started gaining
+          practical experience in software development.
+        </p>
+
+        <p>
+          I continue working with the team, contributing to existing
+          healthcare applications through both frontend and backend
+          development. My work includes improving user interfaces,
+          fixing bugs, working on application features, and developing
+          backend functionality.
+        </p>
+
+        <p>
+          This experience has helped me strengthen my understanding
+          of full stack development and how real-world applications
+          are developed, maintained, and improved.
+        </p>
+
+        <div class="journey-timeline">
+          <div class="timeline-item">
+            <span class="timeline-marker"></span>
+            <div>
+              <span class="timeline-date">STARTED MY JOURNEY</span>
+              <h4>Joined as an Intern</h4>
+              <p>
+                Began gaining practical experience with software
+                development and existing healthcare applications.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item active">
+            <span class="timeline-marker"></span>
+            <div>
+              <span class="timeline-date">PRESENT</span>
+              <h4>Continuing at Danphe Health</h4>
+              <p>
+                Contributing to frontend, backend, bug fixing,
+                and application improvements.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="experience-focus experience-reveal">
+
+      <div class="focus-heading">
+        <div>
+          <span class="section-eyebrow focus-eyebrow">
+            WHAT I WORK ON
+          </span>
+          <h3>My development experience</h3>
+        </div>
+
+        <p>
+          A combination of interface development, backend logic,
+          database work, and practical problem-solving.
+        </p>
+      </div>
+
+      <div class="experience-areas">
+
+        @for (area of experienceAreas; track area.number) {
+          <article class="experience-area-card">
+
+            <div class="area-card-top">
+              <span class="area-number">{{ area.number }}</span>
+
+              <div class="area-icon">
+                @if (area.icon === 'frontend') {
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M3 9h18M8 4v5"></path>
+                    <path d="m8 13-2 2 2 2m4-4 2 2-2 2"></path>
+                  </svg>
+                }
+
+                @if (area.icon === 'backend') {
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                    <path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>
+                    <path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"></path>
+                  </svg>
+                }
+
+                @if (area.icon === 'database') {
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M3 10h18M8 4v16m8-16v16"></path>
+                  </svg>
+                }
+
+                @if (area.icon === 'debug') {
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M9 3h6m-3 0v3m-5 3h10"></path>
+                    <rect x="7" y="6" width="10" height="15" rx="5"></rect>
+                    <path d="M3 11h4m10 0h4M3 17h4m10 0h4"></path>
+                  </svg>
+                }
+              </div>
+            </div>
+
+            <h4>{{ area.title }}</h4>
+            <p>{{ area.description }}</p>
+
+            <div class="area-technologies">
+              @for (technology of area.technologies; track technology) {
+                <span>{{ technology }}</span>
+              }
+            </div>
+
+          </article>
+        }
+
+      </div>
+    </div>
+
+    <div class="experience-toolkit experience-reveal">
+
+      <div class="toolkit-heading">
+        <div>
+          <span class="section-eyebrow focus-eyebrow">
+            TECHNOLOGIES
+          </span>
+          <h3>Tools I work with</h3>
+        </div>
+
+        <span class="toolkit-count">
+          {{ technologies.length }} technologies
+        </span>
+      </div>
+
+      <div class="technology-list">
+        @for (technology of technologies; track technology) {
+          <span class="technology-chip">
+            <span class="technology-dot"></span>
+            {{ technology }}
+          </span>
+        }
+      </div>
+
+    </div>
+
+    <div class="experience-bottom-note experience-reveal">
+      <span class="note-symbol">✳</span>
+      <p>
+        Every project and challenge is another opportunity to learn,
+        improve, and become a better full stack developer.
+      </p>
+    </div>
+
+  </div>
+</section>

@@ -1,129 +1,47 @@
-
 <section class="hero" id="home">
+  <div class="hero-background">
+    <div class="background-grid"></div>
+  </div>
+
   <div class="hero-container">
-
     <div class="hero-content">
-
-      <div class="hero-intro">
-        <span class="intro-line"></span>
-        <span>HELLO, I'M SUSAN KARKI</span>
-      </div>
-
-      <div class="hero-status">
-        <span class="status-dot"></span>
-        FULL STACK DEVELOPER
-      </div>
-
       <h1>
-        Turning ideas
-        <br />
-        into <span class="highlight">digital</span>
-        <br />
-        experiences<span class="title-dot">.</span>
+        Hi, I'm
+        <span class="hero-name">Susan Karki</span>
       </h1>
 
+      <h2>BCA student and <span>full stack developer</span></h2>
+
       <p class="hero-description">
-        I build modern, scalable and user-focused web applications
-        using <strong>Angular</strong> and <strong>.NET C#</strong>.
-        Passionate about clean code, thoughtful design and solving
-        real-world problems through technology.
+        I build web apps with <strong>Angular</strong> and <strong>.NET C#</strong>.
+        I like taking a small idea and turning it into something people can
+        actually use.
       </p>
 
       <div class="hero-actions">
-        <a href="#projects" class="primary-btn">
-          Explore My Work
-          <span>↗</span>
-        </a>
-
-        <a href="#contact" class="secondary-btn">
-          Let's Connect
-        </a>
+        <a href="#projects" class="primary-btn">See my work</a>
+        <a href="#contact" class="secondary-btn">Contact me</a>
       </div>
 
       <div class="hero-technologies">
-        <span class="tech-label">TECH STACK</span>
-
-        <div class="tech-list">
-          @for (technology of technologies; track technology) {
-            <span class="tech-item">
-              {{ technology }}
-            </span>
-          }
-        </div>
+        @for (technology of technologies; track technology) {
+          <span class="tech-item">{{ technology }}</span>
+        }
       </div>
-
     </div>
 
     <div class="hero-visual">
-
-      <div class="visual-top-label">
-        <span class="visual-indicator"></span>
-        CREATIVE DEVELOPER
+      <div class="character-wrap theme-light">
+        <img src="/images/anime-character.png" alt="" class="character-shadow" />
+        <img src="/images/anime-character.png" alt="Anime character illustration" class="character-image" />
       </div>
 
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="orbit orbit-three"></div>
-
-      <div class="character-frame">
-
-        <div class="frame-corner top-left"></div>
-        <div class="frame-corner top-right"></div>
-        <div class="frame-corner bottom-left"></div>
-        <div class="frame-corner bottom-right"></div>
-
-        <div class="character-placeholder">
-          <div class="placeholder-symbol">✦</div>
-
-          <span class="placeholder-title">
-            YOUR ANIME CHARACTER
-          </span>
-
-          <span class="placeholder-subtitle">
-            CHARACTER IMAGE PLACEHOLDER
-          </span>
-
-          <span class="placeholder-size">
-            Replace with your preferred artwork
-          </span>
-        </div>
-
+      <div class="character-wrap theme-dark">
+        <img src="/images/anime-character-dark.png" alt="" class="character-shadow" />
+        <img src="/images/anime-character-dark.png" alt="Anime character illustration" class="character-image" />
       </div>
 
-      <div class="floating-card code-card">
-        <span class="card-icon">&lt;/&gt;</span>
-        <div>
-          <strong>Clean Code</strong>
-          <small>Built with purpose</small>
-        </div>
-      </div>
-
-      <div class="floating-card stack-card">
-        <span class="stack-symbol">✳</span>
-        <div>
-          <strong>Angular + .NET</strong>
-          <small>Full Stack Development</small>
-        </div>
-      </div>
-
-      <div class="visual-index">
-        <span>01</span>
-        <span class="index-line"></span>
-        <span>PORTFOLIO</span>
-      </div>
-
-      <div class="visual-decoration">S.</div>
-
+      <div class="image-overlay"></div>
     </div>
-
   </div>
-
-  <div class="hero-bottom">
-    <span>SCROLL TO DISCOVER</span>
-    <span class="scroll-line"></span>
-    <span>↓</span>
-  </div>
-
-  <div class="hero-background-text">DEVELOP.</div>
-
 </section>

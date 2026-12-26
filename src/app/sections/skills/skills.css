@@ -1,0 +1,717 @@
+
+:host {
+  display: block;
+
+  --skills-bg: #e9edf3;
+  --skills-text: #29374b;
+  --skills-muted: #6c798c;
+  --skills-accent: #a75f68;
+  --skills-line: rgba(47, 65, 87, 0.16);
+  --skills-panel: rgba(255, 255, 255, 0.48);
+  --skills-panel-hover: rgba(255, 255, 255, 0.78);
+  --skills-glow: rgba(132, 150, 173, 0.15);
+  --skills-grid-color: rgba(70, 91, 119, 0.045);
+}
+
+:host-context(body.dark-theme) {
+  --skills-bg: #111725;
+  --skills-text: #e9edf4;
+  --skills-muted: #a0aec0;
+  --skills-accent: #d18a91;
+  --skills-line: rgba(190, 204, 222, 0.15);
+  --skills-panel: rgba(255, 255, 255, 0.035);
+  --skills-panel-hover: rgba(255, 255, 255, 0.065);
+  --skills-glow: rgba(87, 112, 148, 0.13);
+  --skills-grid-color: rgba(190, 204, 222, 0.035);
+}
+
+.skills {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 7% 50px;
+  background: var(--skills-bg);
+  color: var(--skills-text);
+}
+
+.skills-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skills-glow {
+  position: absolute;
+  top: 180px;
+  left: -260px;
+  width: 650px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--skills-glow),
+    transparent 70%
+  );
+  animation: skills-glow-float 15s ease-in-out infinite alternate;
+}
+
+.skills-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--skills-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--skills-grid-color) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+.skills-container {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.section-topline,
+.section-label,
+.header-bottom,
+.featured-top,
+.featured-bottom,
+.skill-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-label {
+  justify-content: flex-start;
+  gap: 12px;
+  color: var(--skills-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.label-dash {
+  width: 32px;
+  height: 1px;
+  background: var(--skills-accent);
+}
+
+.section-count,
+.header-bottom,
+.featured-top,
+.featured-bottom {
+  color: var(--skills-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.skills-header {
+  padding-bottom: 50px;
+}
+
+.header-content {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: end;
+  gap: 50px;
+  padding: 70px 0 60px;
+}
+
+.header-kicker,
+.content-kicker,
+.featured-label,
+.skill-category,
+.footer-kicker {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--skills-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.header-content h2 {
+  margin: 0;
+  font-size: clamp(70px, 10vw, 130px);
+  font-weight: 550;
+  letter-spacing: -0.085em;
+  line-height: 0.86;
+}
+
+.header-content h2 em,
+.categories-heading h3 em,
+.workflow-heading h3 em,
+.skills-footer h3 em {
+  color: var(--skills-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.header-content > p {
+  max-width: 330px;
+  margin: 0 0 8px auto;
+  color: var(--skills-muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.header-bottom {
+  padding-top: 18px;
+  border-top: 1px solid var(--skills-line);
+}
+
+/* Featured stack */
+
+.featured-stack {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 32px 22px;
+  border: 1px solid var(--skills-line);
+  background: var(--skills-panel);
+}
+
+.featured-top,
+.featured-bottom {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.featured-content {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  padding: 55px 0;
+}
+
+.featured-copy {
+  max-width: 470px;
+}
+
+.featured-label {
+  margin-bottom: 20px;
+}
+
+.featured-copy h3 {
+  margin: 0;
+  font-size: clamp(65px, 8vw, 105px);
+  font-weight: 550;
+  letter-spacing: -0.09em;
+  line-height: 0.83;
+}
+
+.featured-plus {
+  padding: 0 5px;
+  color: var(--skills-accent);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.featured-copy p {
+  max-width: 390px;
+  margin: 28px 0 0;
+  color: var(--skills-muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.stack-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 430px;
+  margin-left: auto;
+  width: 100%;
+}
+
+.stack-layer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 19px 20px;
+  border: 1px solid var(--skills-line);
+  background: var(--skills-panel);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.stack-layer:hover {
+  transform: translateX(7px);
+  border-color: var(--skills-accent);
+  background: var(--skills-panel-hover);
+}
+
+.stack-layer > span {
+  color: var(--skills-accent);
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.stack-layer div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stack-layer strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stack-layer small {
+  color: var(--skills-muted);
+  font-size: 10px;
+  letter-spacing: 0.4px;
+}
+
+.stack-connector {
+  width: 1px;
+  height: 22px;
+  margin-left: 29px;
+  background: var(--skills-accent);
+  opacity: 0.5;
+}
+
+.featured-bottom {
+  padding-top: 18px;
+  border-top: 1px solid var(--skills-line);
+}
+
+/* Skill categories */
+
+.skill-categories {
+  padding: 95px 0 75px;
+}
+
+.categories-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 42px;
+}
+
+.categories-heading .content-kicker {
+  margin-bottom: 15px;
+}
+
+.categories-heading h3 {
+  margin: 0;
+  font-size: clamp(39px, 5.5vw, 65px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+}
+
+.categories-heading > p {
+  max-width: 270px;
+  margin: 0 0 5px;
+  color: var(--skills-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.skill-list {
+  border-top: 1px solid var(--skills-line);
+}
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 50px 1fr 35px;
+  gap: 18px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--skills-line);
+  transition: padding 0.3s ease;
+}
+
+.skill-group:hover {
+  padding-left: 10px;
+}
+
+.skill-group-number {
+  color: var(--skills-accent);
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.skill-group-heading {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 13px;
+}
+
+.skill-category {
+  margin: 0;
+}
+
+.skill-featured {
+  color: var(--skills-accent);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.skill-group-main h4 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 550;
+  letter-spacing: -0.8px;
+}
+
+.skill-group-main > p {
+  max-width: 550px;
+  margin: 11px 0 20px;
+  color: var(--skills-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.technology-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.technology-tags span {
+  padding: 9px 12px;
+  border: 1px solid var(--skills-line);
+  color: var(--skills-text);
+  font-size: 10px;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.technology-tags span:hover {
+  transform: translateY(-3px);
+  border-color: var(--skills-accent);
+  color: var(--skills-accent);
+  background: var(--skills-panel-hover);
+}
+
+.skill-group-end {
+  color: var(--skills-muted);
+  font-family: Georgia, serif;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+/* Workflow */
+
+.workflow-section {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 55px;
+  padding: 65px 0;
+  border-top: 1px solid var(--skills-line);
+}
+
+.workflow-heading .content-kicker {
+  margin-bottom: 17px;
+}
+
+.workflow-heading h3 {
+  margin: 0;
+  font-size: clamp(39px, 5vw, 58px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+
+.workflow-list {
+  border-top: 1px solid var(--skills-line);
+}
+
+.workflow-step {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--skills-line);
+  transition: padding 0.3s ease;
+}
+
+.workflow-step:hover {
+  padding-left: 9px;
+}
+
+.workflow-number {
+  color: var(--skills-accent);
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.workflow-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Closing */
+
+.skills-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  padding: 50px 0 15px;
+  border-top: 1px solid var(--skills-line);
+}
+
+.footer-kicker {
+  margin-bottom: 17px;
+}
+
+.skills-footer h3 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 1.05;
+}
+
+.footer-note {
+  padding-bottom: 8px;
+  color: var(--skills-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+/* Scroll reveal */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--reveal-order, 0) * 100ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes skills-glow-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(40px, -30px, 0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .skills {
+    padding: 90px 6% 40px;
+  }
+
+  .featured-content {
+    gap: 30px;
+  }
+
+  .workflow-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+/* Mobile and small tablets */
+
+@media (max-width: 650px) {
+  .skills {
+    padding: 75px 6% 35px;
+  }
+
+  .header-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 55px 0 40px;
+  }
+
+  .header-content h2 {
+    font-size: clamp(65px, 13vw, 90px);
+  }
+
+  .header-content > p {
+    margin: 0;
+  }
+
+  .featured-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 40px 0;
+  }
+
+  .featured-copy h3 {
+    font-size: 80px;
+  }
+
+  .stack-visual {
+    max-width: 100%;
+  }
+
+  .skill-categories {
+    padding: 70px 0 55px;
+  }
+
+  .categories-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .categories-heading > p {
+    max-width: 400px;
+  }
+
+  .skill-group {
+    grid-template-columns: 32px 1fr 20px;
+    gap: 10px;
+    padding: 25px 0;
+  }
+
+  .skill-group-main h4 {
+    font-size: 19px;
+  }
+
+  .skill-group-main > p {
+    font-size: 11px;
+  }
+
+  .workflow-section {
+    padding: 50px 0;
+  }
+
+  .skills-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 420px) {
+  .skills {
+    padding: 65px 5% 28px;
+  }
+
+  .section-label,
+  .section-count {
+    font-size: 8px;
+  }
+
+  .header-content {
+    padding: 45px 0 35px;
+  }
+
+  .header-content h2 {
+    font-size: 60px;
+  }
+
+  .header-bottom,
+  .featured-top,
+  .featured-bottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .featured-stack {
+    padding: 20px 16px;
+  }
+
+  .featured-copy h3 {
+    font-size: 69px;
+  }
+
+  .stack-layer {
+    padding: 16px 13px;
+    gap: 14px;
+  }
+
+  .stack-layer strong {
+    font-size: 12px;
+  }
+
+  .stack-layer small {
+    font-size: 9px;
+  }
+
+  .categories-heading h3 {
+    font-size: 43px;
+  }
+
+  .skill-group-heading {
+    gap: 8px;
+  }
+
+  .skill-category {
+    font-size: 8px;
+  }
+
+  .skill-featured {
+    font-size: 7px;
+  }
+
+  .technology-tags {
+    gap: 6px;
+  }
+
+  .technology-tags span {
+    padding: 8px 9px;
+    font-size: 9px;
+  }
+
+  .workflow-heading h3 {
+    font-size: 43px;
+  }
+
+  .workflow-title {
+    font-size: 12px;
+  }
+
+  .skills-footer h3 {
+    font-size: 44px;
+  }
+
+  .footer-note {
+    font-size: 8px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .skills-glow {
+    animation: none;
+  }
+
+  .skill-group,
+  .technology-tags span,
+  .stack-layer,
+  .workflow-step {
+    transition: none;
+  }
+}
