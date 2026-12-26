@@ -2,7 +2,9 @@
   <div class="fx" aria-hidden="true"></div>
 
   <div class="navbar-container">
-    <a href="#home" class="navbar-logo" (click)="closeMenu()">Susan<span>.</span></a>
+    <a href="#home" class="navbar-logo" (click)="closeMenu()">
+      <img src="/images/Portfolio_Logo.png" alt="Susan Karki Logo" class="logo-img" />
+    </a>
 
     <nav class="nav-links" [class.open]="isMenuOpen">
       @for (link of navLinks; track link.id) {

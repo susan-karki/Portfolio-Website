@@ -27,9 +27,26 @@
   align-items: center;
   justify-content: space-between;
 }
-.navbar-logo { color: #fff; font-size: 34px; font-weight: 800; letter-spacing: -2px; text-decoration: none; }
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
 .navbar-logo:hover { animation: glitch 0.4s steps(2); }
 .navbar-logo span { display: inline-block; color: var(--navbar-accent); animation: pulse 1.6s infinite; }
+
+.logo-img {
+  height: 160px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+}
 
 .nav-links { display: flex; align-items: center; gap: 6px; }
 .nav-link,
