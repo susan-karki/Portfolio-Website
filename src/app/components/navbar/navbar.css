@@ -188,3 +188,12 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+
+
+.nav-eyes { width: 130px; flex-shrink: 0; cursor: pointer; }
+
+@media (min-width: 851px) and (max-width: 1200px) {
+  .nav-eyes { display: none; }
+}

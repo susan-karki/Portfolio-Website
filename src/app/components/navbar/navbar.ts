@@ -1,16 +1,19 @@
 import { Component, Renderer2, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { EyesComponent } from '../../../eyes';
+
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
+  imports: [EyesComponent],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css'
 })
 export class NavbarComponent {
   private readonly renderer = inject(Renderer2);
   private readonly document = inject(DOCUMENT);
-
+  
   isMenuOpen = false;
   isDarkTheme = false; // light first
   yank = false;
