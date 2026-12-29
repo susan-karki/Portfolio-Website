@@ -1,0 +1,53 @@
+:host { display: block; }
+
+form { width: 100%; display: grid; gap: 18px; }
+label { display: grid; gap: 6px; color: var(--hero-heading); font-weight: 700; font-size: 14px; }
+input, textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--hero-tech-border);
+  border-left: 3px solid var(--fx);
+  background: var(--hero-tech-bg);
+  color: var(--hero-heading);
+  resize: vertical;
+  transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--hero-highlight);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--hero-highlight) 45%, transparent);
+  translate: 6px 0;
+}
+.trap { position: absolute; left: -9999px; }
+
+button {
+  padding: 15px;
+  border: 2px solid #b4434f;
+  background: linear-gradient(90deg, #b4434f 50%, transparent 50%) right / 200% 100%;
+  color: var(--hero-heading);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-position 0.4s, color 0.4s, box-shadow 0.3s;
+}
+button:hover:enabled, button:focus-visible { background-position: left; color: #fff; box-shadow: 0 0 24px #b4434f; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* signal portal */
+.portal { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; }
+.portal i { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--fx); animation: spin 22s linear infinite; }
+.portal i:nth-child(2) { inset: 12%; border: 4px solid transparent; border-top-color: var(--fx); border-bottom-color: var(--hero-highlight); animation-duration: 6s; animation-direction: reverse; }
+.portal i:nth-child(3) { inset: 26%; border: 8px dotted var(--hero-highlight); animation-duration: 14s; }
+.portal strong { font-size: 28px; animation: beat 2.4s ease-in-out infinite; }
+.portal.busy i { animation-duration: 1s; }
+
+.sent { animation: burst 0.8s ease-out !important; opacity: 1; }
+
+@keyframes spin { to { rotate: 1turn; } }
+@keyframes beat { 50% { text-shadow: 0 0 22px var(--fx); scale: 1.08; } }
+@keyframes burst {
+  0% { box-shadow: 0 0 0 0 var(--fx); filter: brightness(2); }
+  100% { box-shadow: 0 0 0 50px transparent; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

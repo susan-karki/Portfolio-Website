@@ -1,0 +1,78 @@
+<section class="storm" id="contact">
+  <div class="petals"></div>
+  <div class="wrap">
+    <header class="intro rv">
+      <h2>Let's <em>talk.</em></h2>
+      <p>
+        Have a project, an opportunity or just a question? Write to me and it lands straight in my
+        inbox.
+      </p>
+    </header>
+
+    <div class="split">
+      <div class="rv">
+        <div class="portal" [class.busy]="status() === 'sending'">
+          <i></i><i></i><i></i>
+          <strong>Say hello</strong>
+        </div>
+      </div>
+
+      <div class="box rv" style="--i: 1" [class.sent]="status() === 'sent'">
+        <form #form="ngForm" (ngSubmit)="send(form)">
+          <label
+            >Your name
+            <input
+              name="name"
+              [(ngModel)]="model.name"
+              required
+              maxlength="80"
+              autocomplete="name"
+            />
+          </label>
+          <label
+            >Your email
+            <input
+              name="email"
+              type="email"
+              [(ngModel)]="model.email"
+              required
+              email
+              autocomplete="email"
+            />
+          </label>
+          <label
+            >Message
+            <textarea
+              name="message"
+              rows="6"
+              [(ngModel)]="model.message"
+              required
+              maxlength="3000"
+            ></textarea>
+          </label>
+          <input
+            class="trap"
+            type="checkbox"
+            name="botcheck"
+            [(ngModel)]="model.botcheck"
+            tabindex="-1"
+            aria-hidden="true"
+          />
+
+          <button type="submit" [disabled]="form.invalid || status() === 'sending'">
+            {{ status() === 'sending' ? 'Sending...' : 'Send message' }}
+          </button>
+
+          <p role="status">
+            @if (status() === 'sent') {
+              Message sent. Thank you, I will reply soon.
+            }
+            @if (status() === 'error') {
+              Message did not send. Please try again in a minute.
+            }
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

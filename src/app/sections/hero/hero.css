@@ -104,19 +104,14 @@ h2 span, strong { color: var(--hero-highlight); font-weight: 700; }
 
 
 .dark img {
-  top: 54%;
-  left: 55%;
+  top: 50%;
+  left: 48%;
   translate: -50% -50%;
-  rotate: -52deg;
-  height: 112%;
-  width: auto;
+  width: 100%;
+  height: auto;
   max-width: none;
-  -webkit-mask-image: radial-gradient(ellipse 65% 58% at 55% 40%, #000 70%, transparent),
-    linear-gradient(to right, transparent, #000 24%);
-  mask-image: radial-gradient(ellipse 65% 58% at 55% 40%, #000 70%, transparent),
-    linear-gradient(to right, transparent, #000 24%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at center, #000 60%, transparent);
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 60%, transparent);
 }
 .hero-img {
   filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 18px var(--fx));

@@ -8,6 +8,7 @@ import { SkillsComponent } from './sections/skills/skills';
 import { ProjectsComponent } from './sections/projects/projects';
 import { ExperienceComponent } from './sections/experience/experience';
 import { EducationComponent } from './sections/education/education';
+import { ContactComponent } from './sections/contact/contact';
 
 @Component({
   selector: 'app-root',
@@ -20,7 +21,8 @@ import { EducationComponent } from './sections/education/education';
     ProjectsComponent,
     ExperienceComponent,
     FooterComponent,
-    EducationComponent
+    EducationComponent,
+    ContactComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'

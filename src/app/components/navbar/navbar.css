@@ -41,7 +41,7 @@
 .navbar-logo span { display: inline-block; color: var(--navbar-accent); animation: pulse 1.6s infinite; }
 
 .logo-img {
-  height: 160px;
+  height: 87px;
   width: auto;
   max-width: none;
   object-fit: contain;
